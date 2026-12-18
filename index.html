@@ -274,6 +274,8 @@ button:active { transform: scale(0.98); }
   font-size: 0.72em;
   color: var(--accent);
   font-weight: 700;
+  display: inline-block;
+  white-space: nowrap;
 }
 .page-desc {
   margin: 4px 0 0;
@@ -2649,6 +2651,10 @@ const COUNTERS_DATA = [
     'shi':'し','chi':'ち','tsu':'つ','fu':'ふ','ji':'じ','dzu':'づ','dzi':'ぢ',
     'fa':'ふぁ','fi':'ふぃ','fe':'ふぇ','fo':'ふぉ','ti':'てぃ','di':'でぃ','tu':'とぅ','du':'どぅ',
     'va':'ゔぁ','vi':'ゔぃ','vu':'ゔ','ve':'ゔぇ','vo':'ゔぉ','wi':'うぃ','we':'うぇ','she':'しぇ','che':'ちぇ','je':'じぇ',
+    // Extra loanword sounds (ツァ ティ デュ フュ クァ イェ ウォ ...)
+    'tsa':'つぁ','tsi':'つぃ','tse':'つぇ','tso':'つぉ','thi':'てぃ','thu':'てゅ','dhi':'でぃ','dhu':'でゅ','dyu':'でゅ',
+    'fyu':'ふゅ','kwa':'くぁ','kwi':'くぃ','kwe':'くぇ','kwo':'くぉ','gwa':'ぐぁ','gwi':'ぐぃ','gwe':'ぐぇ','gwo':'ぐぉ',
+    'ye':'いぇ','wha':'うぁ','whi':'うぃ','whe':'うぇ','who':'うぉ','twu':'とぅ','dwu':'どぅ',
     'ka':'か','ki':'き','ku':'く','ke':'け','ko':'こ','sa':'さ','si':'し','su':'す','se':'せ','so':'そ',
     'ta':'た','ti':'ち','tu':'つ','te':'て','to':'と','na':'な','ni':'に','nu':'ぬ','ne':'ね','no':'の',
     'ha':'は','hi':'ひ','hu':'ふ','he':'へ','ho':'ほ','ma':'ま','mi':'み','mu':'む','me':'め','mo':'も',
@@ -2754,6 +2760,9 @@ const COUNTERS_DATA = [
     'じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo',
     'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo',
     'てぃ':'ti','でぃ':'di','うぃ':'wi','うぇ':'we','しぇ':'she','ちぇ':'che','じぇ':'je',
+    'つぁ':'tsa','つぃ':'tsi','つぇ':'tse','つぉ':'tso','でゅ':'dyu','てゅ':'thu','ふゅ':'fyu','くぁ':'kwa','くぃ':'kwi','くぇ':'kwe','くぉ':'kwo',
+    'ぐぁ':'gwa','ぐぃ':'gwi','ぐぇ':'gwe','ぐぉ':'gwo','いぇ':'ye','うぁ':'wha','うぉ':'who','とぅ':'twu','どぅ':'dwu',
+    'ゔぁ':'va','ゔぃ':'vi','ゔぇ':'ve','ゔぉ':'vo','ゔ':'vu',
     'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
     'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
     'な':'na','ni':'ni','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
@@ -3375,7 +3384,7 @@ const COUNTERS_DATA = [
       ['Gurren Lagann Quote', 'jibun o shinjiru na! ore o shinjire! omae o shinjiru ore o shinjire!'],
       ['Tokyo Travel', 'sumimasen, toukyou eki wa doko desu ka? shinkansen de oosaka e ikitai desu.'],
       ['Osaka-ben Fun', 'honma ni meccha omoroi yanen! takoyaki tabeyou ya!'],
-      ['Katakana Loanwords', 'ko-hi- to aisu kuri-mu to pasokon to suma-tofon']
+      ['Katakana Loanwords', 'ko-hi- to aisu kuri-mu to pasokon to suma-tofon to ti-sha tsu to disuku to fyu-chaa']
     ];
 
     return `
@@ -3430,7 +3439,7 @@ const COUNTERS_DATA = [
         <div class="grid-3" style="font-size:13px;color:var(--text-muted);">
           <div><b>Small っ / ッ (Sokuon):</b> Double any consonant: <code>kitte</code> → きって, <code>matcha</code> → まっちゃ, <code>gakkou</code> → がっこう.</div>
           <div><b>Syllabic ん / ン:</b> Type <code>nn</code> or <code>n'</code> before vowels (<code>kin'youbi</code> → きんようび), or plain <code>n</code> before consonants.</div>
-          <div><b>Extended Katakana:</b> Type <code>fa/fi/fe/fo</code> (ファ/フィ/フェ/フォ), <code>ti/di</code> (ティ/ディ), <code>-</code> for long vowel <code>ー</code>.</div>
+          <div><b>Extended Katakana:</b> Type <code>fa/fi/fe/fo</code> (ファ/フィ/フェ/フォ), <code>ti/di</code> (ティ/ディ), <code>tsa/tse/tso</code> (ツァ/ツェ/ツォ), <code>dyu</code> (デュ), <code>fyu</code> (フュ), <code>kwa</code> (クァ), <code>ye</code> (イェ), <code>who</code> (ウォ), <code>-</code> for long vowel <code>ー</code>.</div>
         </div>
       </div>
     `;
